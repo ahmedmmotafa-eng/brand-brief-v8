@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بريف الـ براند — Ahmed Taftzany</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:#ddd8f0;}
+.bg-wrap{position:fixed;inset:0;z-index:0;overflow:hidden;background:#ddd8f0;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);}
+.blob-1{width:550px;height:550px;background:#5B2FF4;top:-120px;left:-80px;opacity:.35;}
+.blob-2{width:420px;height:420px;background:#8B6FE8;top:80px;right:-100px;opacity:.25;}
+.blob-3{width:380px;height:380px;background:#4B20D4;bottom:0;left:40%;opacity:.2;}
+.page{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:2rem 1rem 5rem;}
+.header{background:rgba(60,20,180,.82);backdrop-filter:blur(30px);border:1.5px solid rgba(255,255,255,.35);border-radius:28px;padding:2.5rem 2rem 2.25rem;margin-bottom:1.5rem;position:relative;overflow:hidden;}
+.header::after{content:'';position:absolute;width:200px;height:200px;background:radial-gradient(circle,rgba(196,241,53,.18) 0%,transparent 70%);bottom:-50px;left:10px;border-radius:50%;}
+.hd-top{display:flex;align-items:center;gap:12px;margin-bottom:2rem;position:relative;z-index:2;}
+.hd-avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;}
+.hd-name{font-size:17px;font-weight:800;color:#fff;}.hd-sub{font-size:12px;color:rgba(255,255,255,.7);}
+.hd-title{font-size:52px;font-weight:900;color:#fff;line-height:1;position:relative;z-index:2;letter-spacing:-1.5px;}
+.hd-title em{color:#c4f135;font-style:normal;}
+.hd-tagline{font-size:14px;color:rgba(255,255,255,.8);margin-top:10px;position:relative;z-index:2;line-height:1.7;}
+.prog-wrap{margin-bottom:1.5rem;}
+.prog-track{display:flex;gap:6px;margin-bottom:8px;}
+.prog-bar{flex:1;height:4px;border-radius:99px;background:rgba(91,47,244,.2);transition:all .4s;}
+.prog-bar.done{background:#7B52F4;}.prog-bar.cur{background:linear-gradient(90deg,#5B2FF4,#9B7AF8);}
+.prog-txt{font-size:12px;color:#5B2FF4;font-weight:700;text-align:left;direction:ltr;}
+.sec-card{background:rgba(255,255,255,.92);border:1.5px solid rgba(255,255,255,.9);border-radius:24px;padding:1.75rem;margin-bottom:1.25rem;display:none;animation:rise .35s ease;}
+.sec-card.on{display:block;}
+@keyframes rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;}
+.sec-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#5B2FF4,#9B7AF8);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sec-title{font-size:17px;font-weight:800;color:#1a1040;}.sec-sub{font-size:12px;color:#7B6FA0;margin-top:2px;}
+.field{margin-bottom:1.25rem;}
+.field label{display:block;font-size:13px;font-weight:700;color:#2d2055;margin-bottom:7px;}
+.field input,.field textarea{width:100%;padding:12px 14px;background:#f5f2ff;border:1.5px solid #ddd6f8;border-radius:14px;font-family:'Cairo',sans-serif;font-size:14px;color:#1a1040;outline:none;direction:rtl;}
+.field input:focus,.field textarea:focus{border-color:#7B52F4;background:#fff;}
+.field textarea{resize:vertical;min-height:88px;line-height:1.7;}
+.field input::placeholder,.field textarea::placeholder{color:#b0a8d0;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px;}
+.chip{padding:7px 14px;border-radius:99px;border:1.5px solid #d8d0f5;background:#f5f2ff;font-size:12px;font-weight:600;color:#4a3a8a;cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif;}
+.chip:hover{border-color:#7B52F4;background:#ede8ff;}
+.chip.sel{background:#5B2FF4;border-color:#5B2FF4;color:#fff;}
+.scale-labels{display:flex;justify-content:space-between;font-size:11px;color:#8a80b0;margin-bottom:7px;font-weight:600;}
+.scale-btns{display:flex;gap:6px;}
+.scale-btn{flex:1;height:38px;border-radius:12px;border:1.5px solid #ddd6f8;background:#f5f2ff;font-size:14px;font-weight:800;color:#9890c0;cursor:pointer;font-family:'Cairo',sans-serif;}
+.scale-btn.sel{background:#5B2FF4;border-color:#5B2FF4;color:#fff;}
+.nav-row{display:flex;gap:10px;margin-top:1.5rem;}
+.btn-next{flex:1;padding:14px;background:linear-gradient(135deg,#5B2FF4,#8B62F8);color:#fff;border:none;border-radius:16px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:800;cursor:pointer;}
+.btn-back{padding:14px 20px;background:#f5f2ff;border:1.5px solid #ddd6f8;border-radius:16px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:#5B2FF4;cursor:pointer;}
+.btn-back:hover{background:#ede8ff;}
+.brief-print{display:none;}
+.print-bar{background:rgba(255,255,255,.97);border:1.5px solid #ddd6f8;border-radius:20px;padding:14px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.print-btn{padding:13px 24px;background:linear-gradient(135deg,#5B2FF4,#8B62F8);color:#fff;border:none;border-radius:14px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:800;cursor:pointer;}
+.back-edit-btn{padding:13px 18px;background:#f5f2ff;border:1.5px solid #ddd6f8;border-radius:14px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:#5B2FF4;cursor:pointer;}
+.back-edit-btn:hover{background:#ede8ff;}
+.email-status{padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;text-align:center;}
+.email-sending{background:#EDE8FF;color:#5B2FF4;}
+.email-ok{background:#E1F5EE;color:#085041;}
+.email-err{background:#FCEBEB;color:#791F1F;}
+.bp-cover{background:linear-gradient(135deg,#2E0FA8 0%,#5B2FF4 55%,#9B7AF8 100%);padding:40px 44px 32px;border-radius:20px 20px 0 0;position:relative;overflow:hidden;}
+.bp-cover::after{content:'';position:absolute;width:280px;height:280px;background:radial-gradient(circle,rgba(196,241,53,.15) 0%,transparent 70%);bottom:-60px;left:-20px;border-radius:50%;}
+.bp-top{display:flex;align-items:center;gap:12px;margin-bottom:26px;position:relative;z-index:2;}
+.bp-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;}
+.bp-nm{font-size:15px;font-weight:800;color:#fff;}.bp-sb{font-size:11px;color:rgba(255,255,255,.65);}
+.bp-title{font-size:50px;font-weight:900;color:#fff;line-height:1;position:relative;z-index:2;}
+.bp-title em{color:#c4f135;font-style:normal;}
+.bp-brand-name{font-size:24px;font-weight:700;color:rgba(255,255,255,.92);margin-top:6px;position:relative;z-index:2;}
+.bp-date{font-size:11px;color:rgba(255,255,255,.55);margin-top:4px;direction:ltr;text-align:left;position:relative;z-index:2;}
+.bp-body{background:#fff;border-radius:0 0 20px 20px;padding:28px 44px 24px;border:1.5px solid #EDE8FF;border-top:none;}
+.bp-sec{margin-bottom:22px;}
+.bp-sec-title{font-size:12px;font-weight:800;color:#3B1FC8;letter-spacing:.05em;text-transform:uppercase;padding-bottom:5px;border-bottom:2px solid #7B52F4;margin-bottom:10px;}
+.bp-row{display:flex;gap:0;border-bottom:1px solid #F0EAFF;padding:6px 0;}
+.bp-row:last-child{border-bottom:none;}
+.bp-lbl{font-size:12px;font-weight:700;color:#5B2FF4;width:130px;flex-shrink:0;line-height:1.6;padding-left:8px;}
+.bp-val{font-size:12px;color:#1a1040;line-height:1.7;flex:1;}
+.bp-footer{display:flex;justify-content:space-between;padding:12px 44px;background:#F8F5FF;border-radius:0 0 20px 20px;border:1.5px solid #EDE8FF;border-top:1px solid #EDE8FF;}
+.bp-fl{font-size:11px;font-weight:700;color:#5B2FF4;}
+.bp-fr{font-size:11px;color:#aaa;}
+@media print{
+  .bg-wrap,.print-bar,.prog-wrap,.header{display:none!important;}
+  .brief-print{display:block!important;}
+  body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{padding:0!important;max-width:100%!important;}
+  @page{margin:10mm;size:A4;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-wrap"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<div class="page">
+
+  <div id="formUI">
+    <div class="header">
+      <div class="hd-top"><div class="hd-avatar">AT</div><div><div class="hd-name">Ahmed Taftzany</div><div class="hd-sub">brand strategy building</div></div></div>
+      <div class="hd-title">بريف<br>الـ <em>براند</em></div>
+      <div class="hd-tagline">نحو براند واضح، صادق، مفهوم</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-bar cur" id="pb0"></div><div class="prog-bar" id="pb1"></div><div class="prog-bar" id="pb2"></div><div class="prog-bar" id="pb3"></div><div class="prog-bar" id="pb4"></div><div class="prog-bar" id="pb5"></div></div>
+      <div class="prog-txt" id="ptxt">القسم 1 من 6</div>
+    </div>
+
+    <div class="sec-card on" id="s0">
+      <div class="sec-head"><div class="sec-icon">🏢</div><div><div class="sec-title">معلومات الشركة</div><div class="sec-sub">نتعرف على البيزنس بتاعك</div></div></div>
+      <div class="field"><label>اسمك الكريم</label><input id="f_name" type="text" placeholder="مثال: أحمد محمد"></div>
+      <div class="field"><label>اسم الشركة / الـ brand</label><input id="f_brand" type="text" placeholder="الاسم الرسمي للشركة"></div>
+      <div class="two-col"><div class="field"><label>المجال</label><input id="f_ind" type="text" placeholder="مطعم، عيادة، تقنية..."></div><div class="field"><label>سنوات في السوق</label><input id="f_yrs" type="text" placeholder="مثال: 3 سنين"></div></div>
+      <div class="field"><label>وصف مختصر لما بتقدمه</label><textarea id="f_desc" placeholder="في جملتين - إيه اللي بتعمله بالظبط؟"></textarea></div>
+      <div class="field"><label>رقم التواصل أو الإيميل</label><input id="f_contact" type="text" placeholder="للتواصل بعد الجلسة"></div>
+      <div class="nav-row"><button class="btn-next" onclick="nx(0)">التالي ←</button></div>
+    </div>
+
+    <div class="sec-card" id="s1">
+      <div class="sec-head"><div class="sec-icon">🎯</div><div><div class="sec-title">الرسالة والرؤية</div><div class="sec-sub">ليه موجودين وعايزين توصلوا لفين</div></div></div>
+      <div class="field"><label>ليه أسست الشركة دي؟</label><textarea id="f_mission" placeholder="المشكلة اللي حسيت إنها موجودة في السوق وقررت تحلها"></textarea></div>
+      <div class="field"><label>بعد 5 سنين - الشركة فين؟</label><textarea id="f_vision" placeholder="الطموح الكبير - قوله حتى لو يبدو أكبر من الواقع"></textarea></div>
+      <div class="field"><label>أهم 3 قيم في التعامل مع العميل</label><div class="chips"><div class="chip" onclick="tog(this,'vals')">الأمانة</div><div class="chip" onclick="tog(this,'vals')">الجودة</div><div class="chip" onclick="tog(this,'vals')">السرعة</div><div class="chip" onclick="tog(this,'vals')">الابتكار</div><div class="chip" onclick="tog(this,'vals')">الاحترام</div><div class="chip" onclick="tog(this,'vals')">الشفافية</div><div class="chip" onclick="tog(this,'vals')">الخبرة</div><div class="chip" onclick="tog(this,'vals')">الدفء</div></div></div>
+      <div class="field"><label>الـ Promise للعميل في جملة واحدة</label><input id="f_promise" type="text" placeholder="مثال: نوصلك لنتيجة في نص الوقت بضعف الجودة"></div>
+      <div class="nav-row"><button class="btn-back" onclick="bk(1)">→ رجوع</button><button class="btn-next" onclick="nx(1)">التالي ←</button></div>
+    </div>
+
+    <div class="sec-card" id="s2">
+      <div class="sec-head"><div class="sec-icon">👥</div><div><div class="sec-title">الجمهور المستهدف</div><div class="sec-sub">مين اللي بنكلمه بالظبط</div></div></div>
+      <div class="two-col"><div class="field"><label>الفئة العمرية</label><div class="chips"><div class="chip" onclick="ts(this,'age')">18-24</div><div class="chip" onclick="ts(this,'age')">25-34</div><div class="chip" onclick="ts(this,'age')">35-45</div><div class="chip" onclick="ts(this,'age')">45+</div></div></div><div class="field"><label>الجنس</label><div class="chips"><div class="chip" onclick="ts(this,'gen')">ذكور</div><div class="chip" onclick="ts(this,'gen')">إناث</div><div class="chip" onclick="ts(this,'gen')">الاتنين</div></div></div></div>
+      <div class="field"><label>المستوى المادي للعميل</label><div class="chips"><div class="chip" onclick="ts(this,'inc')">محدود</div><div class="chip" onclick="ts(this,'inc')">متوسط</div><div class="chip" onclick="ts(this,'inc')">فوق المتوسط</div><div class="chip" onclick="ts(this,'inc')">Luxury</div></div></div>
+      <div class="field"><label>أكبر مشكلة عند عميلك قبل الشراء</label><textarea id="f_pain" placeholder="خايف يصرف ومايلاقيش نتيجة..."></textarea></div>
+      <div class="field"><label>إيه اللي بيخليه يختارك أنت تحديداً؟</label><textarea id="f_why" placeholder="السبب الحقيقي اللي بيفضل الناس عندك"></textarea></div>
+      <div class="field"><label>نوع العميل</label><div class="chips"><div class="chip" onclick="ts(this,'btype')">B2C - أفراد</div><div class="chip" onclick="ts(this,'btype')">B2B - شركات</div><div class="chip" onclick="ts(this,'btype')">الاتنين</div></div></div>
+      <div class="nav-row"><button class="btn-back" onclick="bk(2)">→ رجوع</button><button class="btn-next" onclick="nx(2)">التالي ←</button></div>
+    </div>
+
+    <div class="sec-card" id="s3">
+      <div class="sec-head"><div class="sec-icon">📍</div><div><div class="sec-title">المنافسين والـ Positioning</div><div class="sec-sub">فين إنت في السوق</div></div></div>
+      <div class="field"><label>3 منافسين رئيسيين</label><input id="fc1" type="text" placeholder="المنافس الأول"><input id="fc2" type="text" placeholder="المنافس التاني" style="margin-top:8px;"><input id="fc3" type="text" placeholder="المنافس التالت" style="margin-top:8px;"></div>
+      <div class="field"><label>إيه اللي بتعمله أحسن منهم؟</label><textarea id="f_diff" placeholder="الـ unique value"></textarea></div>
+      <div class="field"><label>إيه اللي هما أحسن فيه منك دلوقتي؟</label><textarea id="f_weak" placeholder="الصراحة هنا بتساعدنا نبني الاستراتيجي الصح"></textarea></div>
+      <div class="field"><label>مستوى السعر</label><div class="scale-labels"><span>الأرخص</span><span>الأغلى</span></div><div class="scale-btns"><button class="scale-btn" onclick="ss(this,'price')">1</button><button class="scale-btn" onclick="ss(this,'price')">2</button><button class="scale-btn" onclick="ss(this,'price')">3</button><button class="scale-btn" onclick="ss(this,'price')">4</button><button class="scale-btn" onclick="ss(this,'price')">5</button></div></div>
+      <div class="field" style="margin-top:14px;"><label>مستوى الانتشار</label><div class="scale-labels"><span>محلي</span><span>منتشر</span></div><div class="scale-btns"><button class="scale-btn" onclick="ss(this,'reach')">1</button><button class="scale-btn" onclick="ss(this,'reach')">2</button><button class="scale-btn" onclick="ss(this,'reach')">3</button><button class="scale-btn" onclick="ss(this,'reach')">4</button><button class="scale-btn" onclick="ss(this,'reach')">5</button></div></div>
+      <div class="nav-row"><button class="btn-back" onclick="bk(3)">→ رجوع</button><button class="btn-next" onclick="nx(3)">التالي ←</button></div>
+    </div>
+
+    <div class="sec-card" id="s4">
+      <div class="sec-head"><div class="sec-icon">🎨</div><div><div class="sec-title">الشخصية البصرية</div><div class="sec-sub">الـ look and feel اللي عايزه</div></div></div>
+      <div class="field"><label>الـ Brand Archetype</label><div class="chips"><div class="chip" onclick="tog(this,'arch')">Hero - القوة والإنجاز</div><div class="chip" onclick="tog(this,'arch')">Expert - الخبرة والعلم</div><div class="chip" onclick="tog(this,'arch')">Caregiver - الاهتمام والدفء</div><div class="chip" onclick="tog(this,'arch')">Creator - الإبداع والابتكار</div><div class="chip" onclick="tog(this,'arch')">Rebel - الجرأة والتغيير</div><div class="chip" onclick="tog(this,'arch')">Ruler - الفخامة والسيطرة</div></div></div>
+      <div class="field"><label>الألوان اللي بتحس إنها بتعبر عنك</label><div class="chips"><div class="chip" onclick="tog(this,'col')">أزرق - ثقة</div><div class="chip" onclick="tog(this,'col')">أسود - فخامة</div><div class="chip" onclick="tog(this,'col')">أخضر - نمو</div><div class="chip" onclick="tog(this,'col')">برتقالي - طاقة</div><div class="chip" onclick="tog(this,'col')">أحمر - جرأة</div><div class="chip" onclick="tog(this,'col')">بنفسجي - تميز</div><div class="chip" onclick="tog(this,'col')">ذهبي - رقي</div></div></div>
+      <div class="field"><label>الـ Brand Voice</label><div class="chips"><div class="chip" onclick="tog(this,'voice')">رسمي ومحترف</div><div class="chip" onclick="tog(this,'voice')">ودود ودافئ</div><div class="chip" onclick="tog(this,'voice')">شبابي وعصري</div><div class="chip" onclick="tog(this,'voice')">مباشر وواضح</div><div class="chip" onclick="tog(this,'voice')">ملهم ومحفز</div><div class="chip" onclick="tog(this,'voice')">خبير ومتخصص</div></div></div>
+      <div class="field"><label>لو الـ brand كان شخص - هيكون مين؟</label><input id="f_person" type="text" placeholder="مثال: أستاذ جامعي شاب"></div>
+      <div class="field"><label>هوية بصرية موجودة دلوقتي؟</label><div class="chips"><div class="chip" onclick="ts(this,'hasv')">هوية كاملة</div><div class="chip" onclick="ts(this,'hasv')">لوجو بس</div><div class="chip" onclick="ts(this,'hasv')">من الصفر</div></div></div>
+      <div class="nav-row"><button class="btn-back" onclick="bk(4)">→ رجوع</button><button class="btn-next" onclick="nx(4)">التالي ←</button></div>
+    </div>
+
+    <div class="sec-card" id="s5">
+      <div class="sec-head"><div class="sec-icon">💬</div><div><div class="sec-title">التسليم والتوقعات</div><div class="sec-sub">عشان نبني على أساس واضح</div></div></div>
+      <div class="field"><label>المطلوب بالظبط</label><div class="chips"><div class="chip" onclick="tog(this,'del')">Brand Strategy</div><div class="chip" onclick="tog(this,'del')">Logo Design</div><div class="chip" onclick="tog(this,'del')">Visual Identity</div><div class="chip" onclick="tog(this,'del')">Brand Guidelines</div><div class="chip" onclick="tog(this,'del')">Social Media Kit</div><div class="chip" onclick="tog(this,'del')">Packaging</div><div class="chip" onclick="tog(this,'del')">Website</div><div class="chip" onclick="tog(this,'del')">تصميم ترويجي</div></div></div>
+      <div class="two-col"><div class="field"><label>الموعد</label><div class="chips"><div class="chip" onclick="ts(this,'dead')">أسبوعين</div><div class="chip" onclick="ts(this,'dead')">شهر</div><div class="chip" onclick="ts(this,'dead')">شهرين</div><div class="chip" onclick="ts(this,'dead')">مرن</div></div></div><div class="field"><label>الميزانية</label><div class="chips"><div class="chip" onclick="ts(this,'bud')">أقل من 5k</div><div class="chip" onclick="ts(this,'bud')">5k-15k</div><div class="chip" onclick="ts(this,'bud')">15k-30k</div><div class="chip" onclick="ts(this,'bud')">+30k</div></div></div></div>
+      <div class="field"><label>ملاحظات أو أسئلة إضافية</label><textarea id="f_notes" placeholder="أي حاجة تانية عاوز تضيفها..."></textarea></div>
+      <div class="field"><label>كيف عرفت علينا؟</label><div class="chips"><div class="chip" onclick="ts(this,'src')">سوشيال ميديا</div><div class="chip" onclick="ts(this,'src')">توصية</div><div class="chip" onclick="ts(this,'src')">بحث</div><div class="chip" onclick="ts(this,'src')">إعلان</div></div></div>
+      <div class="nav-row"><button class="btn-back" onclick="bk(5)">→ رجوع</button><button class="btn-next" onclick="submitForm()">إرسال البريف 🎯</button></div>
+    </div>
+  </div>
+
+  <div class="brief-print" id="briefPrint">
+    <div class="print-bar">
+      <button class="back-edit-btn" onclick="goBack()">→ تعديل</button>
+      <div id="emailStatusWrap"></div>
+      <button class="print-btn" onclick="window.print()">🖨 طباعة / حفظ PDF</button>
+    </div>
+    <div class="bp-cover">
+      <div class="bp-top"><div class="bp-av">AT</div><div><div class="bp-nm">Ahmed Taftzany</div><div class="bp-sb">brand strategy building</div></div></div>
+      <div class="bp-title">بريف الـ <em>براند</em></div>
+      <div class="bp-brand-name" id="bp_bn"></div>
+      <div class="bp-date" id="bp_dt"></div>
+    </div>
+    <div class="bp-body" id="bp_body"></div>
+    <div class="bp-footer"><span class="bp-fl">Ahmed Taftzany — brand strategy building</span><span class="bp-fr" id="bp_fr"></span></div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+var D = {};
+var CFG = {
+  sid:   'service_24gjlx8',
+  tid:   'template_73a5kmk',
+  key:   'R_6iRgKfa_XBeoobp',
+  email: 'ahmedmmotafa@gmail.com'
+};
+emailjs.init(CFG.key);
+
+function rv(id){var e=document.getElementById(id);return e?(e.value||'').trim():'';}
+function rc(k){return(D[k]&&D[k].length)?D[k].join('، '):'';}
+function tog(el,k){el.classList.toggle('sel');if(!D[k])D[k]=[];var v=el.textContent.trim(),i=D[k].indexOf(v);if(i>-1)D[k].splice(i,1);else D[k].push(v);}
+function ts(el,k){var c=el.parentElement.querySelectorAll('.chip');for(var i=0;i<c.length;i++)c[i].classList.remove('sel');el.classList.add('sel');D[k]=[el.textContent.trim()];}
+function ss(el,k){var b=el.parentElement.querySelectorAll('.scale-btn');for(var i=0;i<b.length;i++)b[i].classList.remove('sel');el.classList.add('sel');D[k]=el.textContent.trim();}
+var cur=0;
+function upP(n){for(var i=0;i<6;i++){var b=document.getElementById('pb'+i);b.className='prog-bar'+(i<n?' done':i===n?' cur':'');}document.getElementById('ptxt').textContent='القسم '+(n+1)+' من 6';}
+function nx(f){document.getElementById('s'+f).classList.remove('on');cur=f+1;if(cur<6){document.getElementById('s'+cur).classList.add('on');upP(cur);}else submitForm();window.scrollTo({top:0,behavior:'smooth'});}
+function bk(f){document.getElementById('s'+(f-1)).classList.remove('on');cur=f-2;document.getElementById('s'+cur).classList.add('on');upP(cur);window.scrollTo({top:0,behavior:'smooth'});}
+function goBack(){document.getElementById('briefPrint').style.display='none';document.getElementById('formUI').style.display='block';document.getElementById('s5').classList.add('on');cur=5;upP(5);window.scrollTo({top:0,behavior:'smooth'});}
+function xe(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function buildText(data){
+  var lines=[
+    'بريف براند جديد - Ahmed Taftzany','====================================','',
+    '== معلومات الشركة ==',
+    'الاسم: '+(data.name||'-'),'البراند: '+(data.brand||'-'),'المجال: '+(data.ind||'-'),
+    'سنوات في السوق: '+(data.yrs||'-'),'الوصف: '+(data.desc||'-'),'التواصل: '+(data.contact||'-'),'',
+    '== الرسالة والرؤية ==',
+    'لماذا التاسيس: '+(data.mission||'-'),'الرؤية 5 سنين: '+(data.vision||'-'),
+    'القيم: '+(data.vals||'-'),'الـ Promise: '+(data.promise||'-'),'',
+    '== الجمهور المستهدف ==',
+    'الفئة العمرية: '+(data.age||'-'),'الجنس: '+(data.gen||'-'),
+    'المستوى المادي: '+(data.inc||'-'),'مشكلة العميل: '+(data.pain||'-'),
+    'سبب الاختيار: '+(data.why||'-'),'نوع العميل: '+(data.btype||'-'),'',
+    '== المنافسين والـ Positioning ==',
+    'المنافسين: '+(data.comp||'-'),'الميزة التنافسية: '+(data.diff||'-'),
+    'نقاط قوتهم: '+(data.weak||'-'),'مستوى السعر: '+(data.price||'-'),'الانتشار: '+(data.reach||'-'),'',
+    '== الشخصية البصرية ==',
+    'الـ Archetype: '+(data.arch||'-'),'الالوان: '+(data.col||'-'),
+    'الـ Voice: '+(data.voice||'-'),'البراند كشخص: '+(data.person||'-'),'هوية موجودة: '+(data.hasv||'-'),'',
+    '== التسليم والتوقعات ==',
+    'المطلوب: '+(data.del||'-'),'الموعد: '+(data.dead||'-'),
+    'الميزانية: '+(data.bud||'-'),'ملاحظات: '+(data.notes||'-'),'المصدر: '+(data.src||'-')
+  ];
+  return lines.join('\n');
+}
+
+function sendEmail(data){
+  var sw=document.getElementById('emailStatusWrap');
+  sw.innerHTML='<div class="email-status email-sending">جاري الارسال...</div>';
+  emailjs.send(CFG.sid,CFG.tid,{
+    to_email:CFG.email,
+    subject:'بريف براند جديد: '+(data.brand||'عميل جديد'),
+    message:buildText(data),
+    brand_name:data.brand||'عميل جديد',
+    client_name:data.name||'-',
+    client_contact:data.contact||'-'
+  }).then(
+    function(){sw.innerHTML='<div class="email-status email-ok">تم الارسال على ايميلك</div>';},
+    function(err){sw.innerHTML='<div class="email-status email-err">مش اتبعت - تاكد من الاعداد</div>';console.error(err);}
+  );
+}
+
+function submitForm(){
+  var data={
+    name:rv('f_name'),brand:rv('f_brand'),ind:rv('f_ind'),yrs:rv('f_yrs'),
+    desc:rv('f_desc'),contact:rv('f_contact'),mission:rv('f_mission'),
+    vision:rv('f_vision'),vals:rc('vals'),promise:rv('f_promise'),
+    age:rc('age'),gen:rc('gen'),inc:rc('inc'),pain:rv('f_pain'),
+    why:rv('f_why'),btype:rc('btype'),
+    comp:[rv('fc1'),rv('fc2'),rv('fc3')].filter(Boolean).join(' / '),
+    diff:rv('f_diff'),weak:rv('f_weak'),price:D['price']||'',reach:D['reach']||'',
+    arch:rc('arch'),col:rc('col'),voice:rc('voice'),person:rv('f_person'),
+    hasv:rc('hasv'),del:rc('del'),dead:rc('dead'),bud:rc('bud'),
+    notes:rv('f_notes'),src:rc('src')
+  };
+  var bn=data.brand||'الشركة';
+  var today=new Date().toLocaleDateString('ar-EG');
+  var secs=[
+    {t:'معلومات الشركة',rows:[['الاسم',data.name],['البراند',data.brand],['المجال',data.ind],['السنوات',data.yrs],['الوصف',data.desc],['التواصل',data.contact]]},
+    {t:'الرسالة والرؤية',rows:[['لماذا التاسيس',data.mission],['الرؤية 5 سنين',data.vision],['القيم',data.vals],['الـ Promise',data.promise]]},
+    {t:'الجمهور المستهدف',rows:[['الفئة العمرية',data.age],['الجنس',data.gen],['المستوى المادي',data.inc],['مشكلة العميل',data.pain],['سبب الاختيار',data.why],['نوع العميل',data.btype]]},
+    {t:'المنافسين',rows:[['المنافسين',data.comp],['الميزة التنافسية',data.diff],['نقاط قوتهم',data.weak],['مستوى السعر',data.price],['الانتشار',data.reach]]},
+    {t:'الشخصية البصرية',rows:[['الـ Archetype',data.arch],['الالوان',data.col],['الـ Voice',data.voice],['البراند كشخص',data.person],['هوية موجودة',data.hasv]]},
+    {t:'التسليم والتوقعات',rows:[['المطلوب',data.del],['الموعد',data.dead],['الميزانية',data.bud],['ملاحظات',data.notes],['المصدر',data.src]]}
+  ];
+  var html='';
+  for(var s=0;s<secs.length;s++){
+    var sec=secs[s],rows='';
+    for(var r=0;r<sec.rows.length;r++){
+      var l=sec.rows[r][0],v=sec.rows[r][1];
+      if(v&&v.trim())rows+='<div class="bp-row"><div class="bp-lbl">'+xe(l)+'</div><div class="bp-val">'+xe(v)+'</div></div>';
+    }
+    if(rows)html+='<div class="bp-sec"><div class="bp-sec-title">'+xe(sec.t)+'</div>'+rows+'</div>';
+  }
+  document.getElementById('formUI').style.display='none';
+  document.getElementById('bp_bn').textContent=bn;
+  document.getElementById('bp_dt').textContent=today;
+  document.getElementById('bp_fr').textContent='بريف '+bn;
+  document.getElementById('bp_body').innerHTML=html;
+  document.getElementById('briefPrint').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  sendEmail(data);
+}
+</script>
+</body>
+</html>
